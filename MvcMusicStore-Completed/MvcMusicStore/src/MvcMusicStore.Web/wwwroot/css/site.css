@@ -1,0 +1,152 @@
+/* MVC Music Store - Site CSS */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+#header {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px 20px;
+    overflow: hidden;
+}
+
+#header h1 a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5em;
+}
+
+#navlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    float: right;
+}
+
+#navlist li {
+    display: inline;
+    margin-left: 15px;
+}
+
+#navlist li a {
+    color: white;
+    text-decoration: none;
+}
+
+#categories {
+    background-color: #333;
+    padding: 10px 20px;
+    list-style: none;
+    margin: 0;
+    overflow: hidden;
+}
+
+#categories li {
+    display: inline;
+    margin-right: 10px;
+}
+
+#categories li a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+#main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#footer {
+    background-color: #1a1a1a;
+    color: #ccc;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+#footer a {
+    color: #aaa;
+}
+
+#album-list {
+    list-style: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+#album-list li {
+    float: left;
+    margin: 10px;
+    text-align: center;
+    width: 150px;
+}
+
+#album-list li a {
+    text-decoration: none;
+    color: #333;
+}
+
+#album-list li img {
+    width: 120px;
+    height: 120px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #333;
+    color: white;
+}
+
+.button a, input[type="submit"] {
+    background-color: #333;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.text-danger {
+    color: red;
+    font-size: 0.85em;
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.editor-label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.editor-field {
+    margin-bottom: 5px;
+}
+
+.editor-field input, .editor-field select {
+    width: 300px;
+    padding: 5px;
+}
