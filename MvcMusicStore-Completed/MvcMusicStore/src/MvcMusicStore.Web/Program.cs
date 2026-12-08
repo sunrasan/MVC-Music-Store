@@ -6,25 +6,29 @@ using MvcMusicStore.Domain.Interfaces;
 using MvcMusicStore.Infrastructure.Data;
 using MvcMusicStore.Infrastructure.Repositories;
 
+// Enable legacy timestamp behavior for PostgreSQL (UTC DateTime handling)
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
 builder.Services.AddControllersWithViews();
 
-// Configure Entity Framework Core with SQLite (for development) or SQL Server (for production)
+// Configure Entity Framework Core with PostgreSQL
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Data Source=MvcMusicStore.db";
+    ?? "Host=localhost;Port=5432;Database=MvcMusicStore;Username=postgres;Password=postgres";
 
 builder.Services.AddDbContext<MusicStoreDbContext>(options =>
 {
-    if (connectionString.Contains(".db") || connectionString.StartsWith("Data Source=") && !connectionString.Contains("Server="))
+    options.UseNpgsql(connectionString, npgsqlOptions =>
     {
-        options.UseSqlite(connectionString);
-    }
-    else
-    {
-        options.UseSqlServer(connectionString);
-    }
+        npgsqlOptions.MigrationsHistoryTable("__ef_migrations_history", "public");
+        npgsqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 3,
+            maxRetryDelay: TimeSpan.FromSeconds(5),
+            errorCodesToAdd: null);
+    });
+    options.UseSnakeCaseNamingConvention();
 });
 
 // Configure ASP.NET Core Identity (replaces Forms Authentication + Membership)

@@ -22,11 +22,18 @@ public class MusicStoreDbContext : IdentityDbContext<ApplicationUser>
     {
         base.OnModelCreating(modelBuilder);
 
+        // Set default schema to "public" for PostgreSQL
+        modelBuilder.HasDefaultSchema("public");
+
+        // Configure PostgreSQL extensions
+        modelBuilder.HasPostgresExtension("uuid-ossp");
+
         modelBuilder.Entity<Album>(entity =>
         {
             entity.HasKey(e => e.AlbumId);
             entity.Property(e => e.Title).IsRequired().HasMaxLength(160);
-            entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+            // Use "numeric" type for PostgreSQL decimal columns
+            entity.Property(e => e.Price).HasColumnType("numeric(18,2)");
             entity.Property(e => e.AlbumArtUrl).HasMaxLength(1024);
             entity.HasOne(e => e.Genre)
                   .WithMany(g => g.Albums)
@@ -52,6 +59,8 @@ public class MusicStoreDbContext : IdentityDbContext<ApplicationUser>
         {
             entity.HasKey(e => e.RecordId);
             entity.Property(e => e.CartId).IsRequired().HasMaxLength(50);
+            // Map DateTime to timestamptz for PostgreSQL
+            entity.Property(e => e.DateCreated).HasColumnType("timestamptz");
             entity.HasOne(e => e.Album)
                   .WithMany()
                   .HasForeignKey(e => e.AlbumId);
@@ -60,13 +69,17 @@ public class MusicStoreDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(e => e.OrderId);
-            entity.Property(e => e.Total).HasColumnType("decimal(18,2)");
+            // Use "numeric" type for PostgreSQL decimal columns
+            entity.Property(e => e.Total).HasColumnType("numeric(18,2)");
+            // Map DateTime to timestamptz for PostgreSQL
+            entity.Property(e => e.OrderDate).HasColumnType("timestamptz");
         });
 
         modelBuilder.Entity<OrderDetail>(entity =>
         {
             entity.HasKey(e => e.OrderDetailId);
-            entity.Property(e => e.UnitPrice).HasColumnType("decimal(18,2)");
+            // Use "numeric" type for PostgreSQL decimal columns
+            entity.Property(e => e.UnitPrice).HasColumnType("numeric(18,2)");
             entity.HasOne(e => e.Album)
                   .WithMany(a => a.OrderDetails)
                   .HasForeignKey(e => e.AlbumId);
