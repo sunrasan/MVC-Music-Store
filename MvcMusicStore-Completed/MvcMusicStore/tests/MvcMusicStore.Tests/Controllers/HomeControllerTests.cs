@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using MvcMusicStore.Application.Interfaces;
@@ -25,11 +24,13 @@ public class HomeControllerTests
         // Arrange
         var albums = new List<Album>
         {
-            new Album { AlbumId = 1, Title = "Test Album 1", Price = 9.99M },
-            new Album { AlbumId = 2, Title = "Test Album 2", Price = 8.99M }
+            new Album { AlbumId = 1, Title = "Top Album 1" },
+            new Album { AlbumId = 2, Title = "Top Album 2" },
+            new Album { AlbumId = 3, Title = "Top Album 3" },
+            new Album { AlbumId = 4, Title = "Top Album 4" },
+            new Album { AlbumId = 5, Title = "Top Album 5" }
         };
-        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(5))
-            .ReturnsAsync(albums);
+        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(5)).ReturnsAsync(albums);
 
         // Act
         var result = await _controller.Index();
@@ -37,20 +38,58 @@ public class HomeControllerTests
         // Assert
         var viewResult = Assert.IsType<ViewResult>(result);
         var model = Assert.IsAssignableFrom<IEnumerable<Album>>(viewResult.Model);
-        Assert.Equal(2, model.Count());
+        Assert.Equal(5, model.Count());
     }
 
     [Fact]
-    public async Task Index_CallsGetTopSellingAlbumsWithCount5()
+    public async Task Index_CallsGetTopSellingAlbumsWithFive()
     {
         // Arrange
-        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(5))
-            .ReturnsAsync(new List<Album>());
+        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(5)).ReturnsAsync(new List<Album>());
 
         // Act
         await _controller.Index();
 
         // Assert
         _mockAlbumService.Verify(s => s.GetTopSellingAlbumsAsync(5), Times.Once);
+    }
+
+    [Fact]
+    public async Task Index_WhenNoAlbums_ReturnsViewWithEmptyList()
+    {
+        // Arrange
+        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(5)).ReturnsAsync(new List<Album>());
+
+        // Act
+        var result = await _controller.Index();
+
+        // Assert
+        var viewResult = Assert.IsType<ViewResult>(result);
+        var model = Assert.IsAssignableFrom<IEnumerable<Album>>(viewResult.Model);
+        Assert.Empty(model);
+    }
+
+    [Fact]
+    public void Error_ReturnsView()
+    {
+        // Act
+        var result = _controller.Error();
+
+        // Assert
+        Assert.IsType<ViewResult>(result);
+    }
+
+    [Fact]
+    public async Task Index_ReturnsViewResult()
+    {
+        // Arrange
+        _mockAlbumService.Setup(s => s.GetTopSellingAlbumsAsync(It.IsAny<int>()))
+            .ReturnsAsync(new List<Album>());
+
+        // Act
+        var result = await _controller.Index();
+
+        // Assert
+        Assert.IsType<ViewResult>(result);
     }
 }
